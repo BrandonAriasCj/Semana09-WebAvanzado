@@ -17,57 +17,44 @@ export default function MovieCard({ movie, onClick }: MovieCardProps) {
 
   return (
     <div 
-      className="glass rounded-2xl overflow-hidden cursor-pointer hover-lift transition-all group hover-glow border border-white/10"
+      className="bg-white rounded-lg overflow-hidden cursor-pointer hover:shadow-lg transition-all group border border-gray-200"
       onClick={() => onClick(movie)}
     >
       <div className="relative overflow-hidden">
         <img
           src={getImageUrl(movie.poster_path)}
           alt={movie.title}
-          className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-110"
+          className="w-full h-80 object-cover"
           onError={(e) => {
             const target = e.target as HTMLImageElement;
             target.src = '/placeholder-movie.svg';
           }}
         />
-        {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         
         {/* Rating badge */}
         {movie.vote_average > 0 && (
-          <div className="absolute top-4 right-4 glass-dark px-3 py-2 rounded-xl text-white text-sm font-semibold backdrop-blur-md">
-            <span className="text-yellow-400">⭐</span> {formatRating(movie.vote_average)}
+          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-gray-900 text-sm font-medium">
+            {formatRating(movie.vote_average)}
           </div>
         )}
 
         {/* Year badge */}
-        <div className="absolute top-4 left-4 gradient-accent px-3 py-1 rounded-full text-white text-xs font-bold">
+        <div className="absolute top-3 left-3 bg-blue-600 px-2 py-1 rounded-md text-white text-xs font-medium">
           {formatDate(movie.year)}
-        </div>
-
-        {/* Play button overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="w-16 h-16 gradient-primary rounded-full flex items-center justify-center text-2xl text-white shadow-2xl pulse-glow">
-            ▶️
-          </div>
         </div>
       </div>
       
-      <div className="p-6">
-        <h3 className="font-bold text-xl mb-3 line-clamp-2 text-white group-hover:text-blue-300 transition-colors">
+      <div className="p-4">
+        <h3 className="font-semibold text-lg mb-2 line-clamp-2 text-gray-900">
           {movie.title}
         </h3>
         
-        <p className="text-gray-300 text-sm line-clamp-3 leading-relaxed">
+        <p className="text-gray-600 text-sm line-clamp-3">
           {movie.overview}
         </p>
 
-        {/* Action indicator */}
-        <div className="mt-4 flex items-center text-blue-400 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <span>Ver detalles</span>
-          <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
+        <div className="mt-3 text-blue-600 text-sm font-medium">
+          Ver detalles →
         </div>
       </div>
     </div>

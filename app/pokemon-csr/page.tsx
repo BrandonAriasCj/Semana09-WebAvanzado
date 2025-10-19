@@ -30,17 +30,17 @@ export default function PokemonCSR() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 p-8">
+    <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-2xl mx-auto">
-        <div className="bg-yellow-400 text-center py-3 px-6 rounded-t-xl border-4 border-black">
-          <h1 className="text-3xl font-bold">🎮 Pokémon CSR</h1>
-          <p className="text-sm mt-1">Client-Side Rendering</p>
+        <div className="bg-blue-600 text-center py-4 px-6 rounded-t-lg">
+          <h1 className="text-2xl font-bold text-white">🎮 Pokémon CSR</h1>
+          <p className="text-blue-100 text-sm mt-1">Client-Side Rendering</p>
         </div>
         
-        <div className="bg-white rounded-b-xl shadow-2xl p-8 border-4 border-black border-t-0">
+        <div className="bg-white rounded-b-lg shadow-md p-8 border border-gray-200 border-t-0">
           {loading ? (
             <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-red-500 mx-auto"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600 mx-auto"></div>
               <p className="mt-4 text-gray-600">Cargando Pokémon...</p>
             </div>
           ) : pokemon ? (
@@ -48,14 +48,14 @@ export default function PokemonCSR() {
               <img 
                 src={pokemon.sprites.front_default} 
                 alt={pokemon.name}
-                className="w-48 h-48 mx-auto"
+                className="w-40 h-40 mx-auto"
               />
-              <h2 className="text-gray-700 text-4xl font-bold capitalize mt-4">{pokemon.name}</h2>
+              <h2 className="text-gray-900 text-3xl font-bold capitalize mt-4">{pokemon.name}</h2>
               <div className="flex gap-2 justify-center mt-4">
                 {pokemon.types.map((type) => (
                   <span 
                     key={type.type.name}
-                    className="px-4 py-2 bg-blue-500 text-white rounded-full font-semibold"
+                    className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full font-medium text-sm"
                   >
                     {type.type.name}
                   </span>
@@ -64,7 +64,7 @@ export default function PokemonCSR() {
             </div>
           ) : null}
           
-          <div className="mt-8 p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
+          <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
             <p className="text-sm text-blue-800">
               💡 <strong>CSR:</strong> Los datos se cargan en el navegador después de que la página se renderiza.
               ¡Mira el Network tab para ver la petición!

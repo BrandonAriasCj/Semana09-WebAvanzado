@@ -29,29 +29,29 @@ export default function ClientWeatherWidget() {
   }, [city])
 
   return (
-    <div className="bg-white/90 backdrop-blur rounded-2xl shadow-2xl p-6 border-4 border-white">
+    <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-        <h2 className="text-2xl font-bold text-gray-800">Mundo - CSR</h2>
+        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+        <h2 className="text-xl font-bold text-gray-900">Mundo - CSR</h2>
       </div>
 
       <select 
         value={city}
         onChange={(e) => setCity(e.target.value)}
-        className="text-gray-500 w-full p-3 mb-4 border-2 border-gray-300 rounded-lg font-semibold hover:border-blue-500 transition"
+        className="w-full p-3 mb-4 border border-gray-300 rounded-md font-medium hover:border-blue-500 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
       >
         {Object.keys(cities).map(c => (
-          <option className='text-gray-500' key={c} value={c}>{c}</option>
+          <option key={c} value={c}>{c}</option>
         ))}
       </select>
 
       {loading ? (
         <div className="text-center py-8">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-500 mx-auto"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-4 border-blue-600 mx-auto"></div>
         </div>
       ) : (
         <>
-          <div className="text-6xl font-bold text-blue-600 mb-2">
+          <div className="text-5xl font-bold text-blue-600 mb-2">
             {weather?.current_weather.temperature}°C
           </div>
           <p className="text-gray-600">
@@ -60,8 +60,8 @@ export default function ClientWeatherWidget() {
         </>
       )}
 
-      <div className="mt-4 p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
-        <p className="text-xs text-blue-800">
+      <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+        <p className="text-sm text-blue-800">
           🔄 Datos actualizados dinámicamente - Interactividad total
         </p>
       </div>
